@@ -7,3 +7,28 @@
         black 40px
     );
 }
+
+.header-jul {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.header-juletre {
+    height: 1.5rem;
+    width: 1.5rem;
+    object-fit: contain;
+}
+
+.header-jul-tittel {
+    position: relative;
+}
+
+.header-nisselue {
+    position: absolute;
+    top: -0.75rem;
+    left: -0.5rem;
+    width: 1.5rem;
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
