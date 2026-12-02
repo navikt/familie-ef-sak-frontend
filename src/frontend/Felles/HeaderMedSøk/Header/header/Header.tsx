@@ -197,10 +197,7 @@ export const Header = ({
 
     return (
         <NavHeader data-theme={''} className={clsx({ devHeader: erDev })}>
-            {!tittelOnClick && (
-                
-                <NavHeader.Title href={tittelHref}>{headerTittel}</NavHeader.Title>
-            )}
+            {!tittelOnClick && <NavHeader.Title href={tittelHref}>{headerTittel}</NavHeader.Title>}
             {tittelOnClick && (
                 <NavHeader.Title onClick={tittelOnClick} style={{ cursor: 'pointer' }}>
                     {headerTittel}
