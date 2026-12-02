@@ -3,6 +3,8 @@ import '@navikt/ds-css';
 import { ActionMenu, InternalHeader as NavHeader } from '@navikt/ds-react';
 import { ExternalLinkIcon, MenuGridIcon, WrenchIcon } from '@navikt/aksel-icons';
 import clsx from 'clsx';
+import juletre from '../../../../../../assets/Christmas_tree_02.png';
+import nisselue from '../../../../../../assets/nisselue.png';
 import './header.css';
 
 export interface Brukerinfo {
@@ -180,13 +182,25 @@ export const Header = ({
     const skalViseLabelsOgIkonPåLenker = eksterneLenker.some((lenke) =>
         skalViseLabelOgIkon(lenke.type)
     );
+    const erDesember = new Date().getMonth() === 11;
+    const headerTittel = erDesember ? (
+        <span className="header-jul">
+            <img className="header-juletre" src={juletre} alt="" />
+            <span className="header-jul-tittel">
+                <img className="header-nisselue" src={nisselue} alt="" />
+                {tittel}
+            </span>
+        </span>
+    ) : (
+        tittel
+    );
 
     return (
         <NavHeader data-theme={''} className={clsx({ devHeader: erDev })}>
-            {!tittelOnClick && <NavHeader.Title href={tittelHref}>{tittel}</NavHeader.Title>}
+            {!tittelOnClick && <NavHeader.Title href={tittelHref}>{headerTittel}</NavHeader.Title>}
             {tittelOnClick && (
                 <NavHeader.Title onClick={tittelOnClick} style={{ cursor: 'pointer' }}>
-                    {tittel}
+                    {headerTittel}
                 </NavHeader.Title>
             )}
             <div style={{ marginLeft: 'auto' }} />
